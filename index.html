@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Infographic 资讯图大百科 | Gan Chun Wah 马六甲AI导师</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        aurora: {
+                            yellow: '#f59e0b',
+                            amber: '#fbbf24',
+                            purple: '#a855f7',
+                            cyan: '#38bdf8',
+                            emerald: '#10b981',
+                            dark: '#090d16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans SC', 'Inter', sans-serif;
+            background-color: #080c14;
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Aurora Background Layer */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            overflow: hidden;
+            background: #070a12;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            animation: floatAurora 22s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+        }
+
+        .aurora-1 {
+            top: -10%;
+            left: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.6) 0%, rgba(217, 119, 6, 0.1) 70%);
+        }
+
+        .aurora-2 {
+            top: 40%;
+            right: -15%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(126, 34, 206, 0.1) 70%);
+            animation-delay: -7s;
+        }
+
+        .aurora-3 {
+            bottom: -20%;
+            left: 20%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, rgba(3, 105, 161, 0.1) 70%);
+            animation-delay: -14s;
+        }
+
+        @keyframes floatAurora {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(4%, 6%) scale(1.08) rotate(15deg); }
+            100% { transform: translate(-3%, 3%) scale(0.95) rotate(-10deg); }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(22, 30, 49, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.35s ease, 
+                        border-color 0.3s ease, 
+                        background 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.012);
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(251, 191, 36, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.25), 
+                        0 0 20px 2px rgba(251, 191, 36, 0.1);
+        }
+
+        .glass-ad-box {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 30px 2px rgba(245, 158, 11, 0.12);
+        }
+
+        /* Springy Micro-interactions */
+        .btn-bounce {
+            transition: transform 0.25s cubic-bezier(0.34, 1.75, 0.64, 1), 
+                        box-shadow 0.25s ease, 
+                        background-color 0.2s ease;
+        }
+        .btn-bounce:hover {
+            transform: translateY(-2px) scale(1.04);
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+
+        .btn-pulse {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-pulse::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .btn-pulse:hover::after {
+            opacity: 1;
+        }
+
+        /* Entrance Animations */
+        .card-enter {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.4);
+        }
+
+        /* Toast Animations */
+        @keyframes toastIn {
+            from { transform: translateY(-100%) scale(0.85); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes toastOut {
+            from { transform: translateY(0) scale(1); opacity: 1; }
+            to { transform: translateY(-20px) scale(0.9); opacity: 0; }
+        }
+        .toast-animate-in { animation: toastIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .toast-animate-out { animation: toastOut 0.25s ease-in forwards; }
+    </style>
+</head>
+<body class="selection:bg-amber-400 selection:text-slate-900">
+
+    <div class="aurora-bg">
+        <div class="aurora-blob aurora-1"></div>
+        <div class="aurora-blob aurora-2"></div>
+        <div class="aurora-blob aurora-3"></div>
+    </div>
+
+    <!-- Floating Dynamic Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 backdrop-blur-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-center gap-4">
+            
+            <!-- Brand Title & Tagline -->
+            <div class="flex items-center gap-3.5 text-center lg:text-left w-full lg:w-auto justify-between lg:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-400 to-amber-200 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20 btn-bounce shrink-0">
+                        📊
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-start gap-2 flex-wrap">
+                            <h1 id="ui-title-main" class="text-xl sm:text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-100 to-white">
+                                AI Infographic 资讯图大百科
+                            </h1>
+                            <span id="ui-mentor-tag" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/30 flex items-center gap-1.5">
+                                <img src="chunwah.jpg" alt="Gan Chun Wah" class="w-4 h-4 rounded-full object-cover border border-amber-400/50" loading="lazy" decodes="async">
+                                <span>设计 by Gan Chun Wah 马六甲AI导师</span>
+                            </span>
+                        </div>
+                        <p id="ui-title-sub" class="text-xs sm:text-sm text-slate-400 font-normal mt-0.5">
+                            24 种高质感 Infographic 制作排版结构、专业解说与可复用提示框架
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Action Controls (Search + Quick WhatsApp + Language) -->
+            <div class="flex items-center gap-3 w-full lg:w-auto justify-end flex-wrap sm:flex-nowrap">
+                <!-- Search Box -->
+                <div class="relative flex-1 sm:w-60">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)" 
+                        placeholder="搜索图表名称或提示词..." 
+                        class="w-full bg-slate-900/70 text-slate-200 text-xs sm:text-sm pl-9 pr-8 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all placeholder:text-slate-500"
+                    >
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Language Toggle Button -->
+                <button 
+                    onclick="toggleLang()" 
+                    class="btn-bounce btn-pulse shrink-0 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white font-medium py-2.5 px-3.5 rounded-xl border border-white/10 shadow-lg flex items-center gap-2 text-xs transition-all"
+                >
+                    <i data-lucide="languages" class="w-4 h-4 text-amber-400"></i>
+                    <span id="ui-lang-btn">Switch to English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row gap-6">
+        
+        <!-- Category Sidebar Filter -->
+        <aside class="w-full md:w-64 shrink-0">
+            <div class="glass-panel p-4 rounded-2xl sticky top-28 border border-white/10">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+                    <h2 id="ui-filter-title" class="font-bold text-sm text-slate-200 flex items-center gap-2">
+                        <i data-lucide="filter" class="w-4 h-4 text-amber-400"></i> 分类筛选 / Filter
+                    </h2>
+                    <span id="active-count" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-400 border border-amber-400/20 font-mono">
+                        24 items
+                    </span>
+                </div>
+                
+                <!-- Category Buttons List -->
+                <div class="flex flex-col gap-1.5" id="filter-buttons"></div>
+            </div>
+        </aside>
+
+        <!-- Content Cards Grid Section -->
+        <section class="flex-1">
+            <!-- Search Stats Banner -->
+            <div id="search-banner" class="hidden mb-4 p-3 rounded-xl bg-amber-400/10 border border-amber-400/20 text-xs text-amber-200 flex items-center justify-between">
+                <span><i data-lucide="sparkles" class="w-3.5 h-3.5 inline mr-1"></i> <span id="search-banner-text">显示关键字搜索结果...</span></span>
+                <button onclick="clearSearch()" class="underline hover:text-white">重置搜索</button>
+            </div>
+
+            <!-- Cards Container -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4" id="cards-container"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center glass-panel rounded-2xl border border-white/10 my-4">
+                <div class="w-16 h-16 rounded-full bg-slate-800/80 flex items-center justify-center text-3xl mb-3 text-slate-400">
+                    🔍
+                </div>
+                <h3 class="text-lg font-bold text-slate-200 mb-1" id="ui-empty-title">未找到符合条件的提示词</h3>
+                <p class="text-xs text-slate-400 max-w-sm" id="ui-empty-desc">请尝试搜索其他关键字或切换分类选项。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mentor Personal Branding & AI Training Advertising Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 my-10">
+        <div class="glass-ad-box p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+            <!-- Background Glow Decorators -->
+            <div class="absolute -top-12 -right-12 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-stretch justify-between gap-8">
+                <!-- Left Profile & Certified Badge -->
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <!-- HRD Corp Certified Tag -->
+                        <div class="flex items-center gap-2 flex-wrap mb-3.5">
+                            <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> HRD Corp Certified Trainer
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> HRD Corp Claimable
+                            </span>
+                        </div>
+
+                        <!-- Mentor Photo & Main Heading -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
+                            <img 
+                                src="chunwah.jpg" 
+                                alt="Gan Chun Wah 马六甲 AI 导师" 
+                                loading="lazy"
+                                decodes="async"
+                                class="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover border-2 border-amber-400/60 shadow-lg shadow-amber-500/20 shrink-0"
+                            >
+                            <div>
+                                <h2 id="ad-mentor-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+                                    Gan Chun Wah 马六甲 AI 导师
+                                </h2>
+                                <p id="ad-mentor-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1 max-w-xl">
+                                    专注协助企业与个人掌握 AI 落地实战技能，提升办公效率、创意产出与业务自动化流程。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Training Formats Badges -->
+                    <div>
+                        <h4 id="ad-format-label" class="text-xs font-bold font-mono text-slate-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-amber-400"></i> 灵活培训授课模式 / TRAINING FORMATS
+                        </h4>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span id="ad-fmt-1" class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5">
+                                👤 1对1 深度培训
+                            </span>
+                            <span id="ad-fmt-2" class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5">
+                                👥 精细化小班制
+                            </span>
+                            <span id="ad-fmt-3" class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5">
+                                🏢 企业定制化内训
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Courses List & CTA Button -->
+                <div class="lg:w-1/2 glass-panel p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <h3 id="ad-courses-header" class="text-sm font-bold text-amber-300 tracking-wider font-mono mb-3.5 flex items-center gap-2 border-b border-white/10 pb-2">
+                            <i data-lucide="book-open-check" class="w-4 h-4 text-amber-400"></i> 核心 AI 培训课程系列 / COURSES
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6" id="ad-courses-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Direct WhatsApp Contact CTA -->
+                    <button 
+                        onclick="openContact('ad')" 
+                        class="btn-bounce btn-pulse w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black py-3.5 px-6 rounded-xl shadow-xl shadow-emerald-900/40 flex items-center justify-center gap-2.5 text-sm transition-all border border-emerald-300"
+                    >
+                        <i data-lucide="message-square" class="w-5 h-5 text-slate-950"></i>
+                        <span id="ad-cta-btn">联系 AI 导师 (+60166200728) 预约咨询</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="mt-12 border-t border-white/10 py-8 text-center text-xs text-slate-400 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-base">📊</span>
+                <span class="font-semibold text-slate-300">AI Infographic 资讯图大百科</span>
+                <span class="text-slate-500">|</span>
+                <span class="text-slate-400">设计 by Gan Chun Wah 马六甲AI导师</span>
+            </div>
+            <div class="flex items-center gap-4 text-slate-400">
+                <button onclick="openContact('footer')" class="hover:text-amber-400 transition-colors flex items-center gap-1 font-mono">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i> +60166200728
+                </button>
+                <span>© 2026 AI Infographic Prompt Encyclopedia</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'zh';
+        let currentCategory = "all";
+        let searchQuery = "";
+        const whatsappNumber = "60166200728";
+
+        const uiText = {
+            zh: {
+                mainTitle: "AI Infographic 资讯图大百科",
+                subTitle: "24 种高质感 Infographic 制作排版结构、专业解说与可复用提示框架",
+                mentorTag: "设计 by Gan Chun Wah 马六甲AI导师",
+                langBtn: "Switch to English",
+                filterTitle: "分类筛选",
+                copyBtn: "复制提示词",
+                copied: "已复制至剪贴板！",
+                failCopy: "复制失败，请手动选取复制。",
+                searchPlaceholder: "搜索图表名称或提示词...",
+                emptyTitle: "未找到符合条件的提示词",
+                emptyDesc: "请尝试搜索其他关键字或切换分类选项。",
+                showingResult: "搜索结果：共找到",
+                itemsUnit: "个项目",
+                cats: [
+                    { name: "全部类型", icon: "layout-grid" },
+                    { name: "1. 线性与时序", icon: "clock" },
+                    { name: "2. 结构与解析", icon: "layers" },
+                    { name: "3. 关系与网络", icon: "git-fork" },
+                    { name: "4. 数据与统计", icon: "bar-chart-3" },
+                    { name: "5. 营销与社群", icon: "megaphone" },
+                    { name: "6. 空间与地理", icon: "map-pin" },
+                    { name: "7. 创意与综合", icon: "wand2" }
+                ],
+                // Mentor Ad Translations
+                adTitle: "Gan Chun Wah 马六甲 AI 导师",
+                adSubtitle: "HRD Corp 认证培训师。专注协助企业与个人深度掌握 AI 核心能力，提升办公效率、爆款内容产出与自动化流程！",
+                adFormatHeader: "授课与培训模式 / TRAINING FORMATS",
+                fmt1: "👤 1对1 深度指导培训",
+                fmt2: "👥 精细化小班课",
+                fmt3: "🏢 企业定制化内训",
+                adCoursesHeader: "核心 AI 培训课程体系",
+                courses: [
+                    { title: "AI For Office Productivity", desc: "AI 职场办公高效赋能" },
+                    { title: "Generative AI", desc: "生成式 AI 综合应用" },
+                    { title: "AI for Social Media Content", desc: "AI 社群自媒体爆款内容" },
+                    { title: "AI Vibe Coding", desc: "AI 辅助编程与快速原型" },
+                    { title: "AI Agent Automation", desc: "AI 智能体与自动化工作流" }
+                ],
+                adCtaBtn: "联系 AI 导师 (+60166200728) 预约培训咨询",
+                waMsg: "你好 Gan Chun Wah 老师！我是从 AI Infographic 网站来的。我想咨询关于你的 AI 培训课程（1对1 / 小班制 / 企业内训），请问有课程详情与报价吗？"
+            },
+            en: {
+                mainTitle: "AI Infographic Prompt Encyclopedia",
+                subTitle: "24 Premium Layout Architectures, Professional Explanations & Pure Prompt Frameworks",
+                mentorTag: "Designed by Gan Chun Wah (Melaka AI Mentor)",
+                langBtn: "切换至简体中文",
+                filterTitle: "Category Filter",
+                copyBtn: "Copy Prompt",
+                copied: "Copied to Clipboard!",
+                failCopy: "Copy failed, please copy manually.",
+                searchPlaceholder: "Search layout titles or prompts...",
+                emptyTitle: "No prompts found",
+                emptyDesc: "Try searching with different keywords or switch categories.",
+                showingResult: "Search results: found",
+                itemsUnit: "items",
+                cats: [
+                    { name: "All Layouts", icon: "layout-grid" },
+                    { name: "1. Linear & Time", icon: "clock" },
+                    { name: "2. Structure & Science", icon: "layers" },
+                    { name: "3. Network & Relations", icon: "git-fork" },
+                    { name: "4. Data & Stats", icon: "bar-chart-3" },
+                    { name: "5. Social & Marketing", icon: "megaphone" },
+                    { name: "6. Map & Spatial", icon: "map-pin" },
+                    { name: "7. Creative & Hybrid", icon: "wand2" }
+                ],
+                // Mentor Ad Translations
+                adTitle: "Gan Chun Wah (Melaka AI Mentor)",
+                adSubtitle: "HRD Corp Certified Trainer. Empowering individuals and corporate teams to master practical AI skills, boosting office productivity, content creation, and workflow automation.",
+                adFormatHeader: "TRAINING FORMATS",
+                fmt1: "👤 1-on-1 Personalized Coaching",
+                fmt2: "👥 Small Group Workshop",
+                fmt3: "🏢 Corporate In-house Training",
+                adCoursesHeader: "CORE AI TRAINING COURSES",
+                courses: [
+                    { title: "AI For Office Productivity", desc: "Workplace Efficiency & Tools" },
+                    { title: "Generative AI", desc: "Creative & Practical Applications" },
+                    { title: "AI for Social Media Content", desc: "Viral Copywriting & Visuals" },
+                    { title: "AI Vibe Coding", desc: "AI-assisted Dev & Prototyping" },
+                    { title: "AI Agent Automation", desc: "Autonomous Agents & Workflows" }
+                ],
+                adCtaBtn: "Contact AI Mentor (+60166200728) for Consultation",
+                waMsg: "Hello Mr. Gan Chun Wah! I came from the AI Infographic Encyclopedia website. I would like to inquire about your AI Training Programs (1-on-1 / Small Group / Corporate Training). Could you share details?"
+            }
+        };
+
+        const categories = ["all", "linear", "structural", "relational", "data", "marketing", "spatial", "creative"];
+
+        // Raw Payload data - Separated into 100% Pure Simplified Chinese and 100% Pure English Prompts
+        const rawPayload = [
+            "1|linear|历史时间线 (Historical Timeline)|Historical Timeline|适合呈现品牌发展史、历史事件演进或产品迭代历程。|Perfect for presenting brand development history, event evolutions, or product iterations.|信息图表排版：历史时间线。主题：[填入主题]。按时间顺序从左到右排列，带有连接节点。内容：[节点1, 节点2...]。视觉风格：简洁企业风，现代文字排版。宽高比：16:9。|Infographic layout: Historical Timeline. Subject: [Insert Subject]. Visually chronological sequence from left to right with connected nodes. Content: [Node 1, Node 2...]. Style: Clean corporate style, modern typography. Aspect ratio: 16:9.",
+            "2|linear|多步骤流程图 (Multi-step Flowchart)|Multi-step Flowchart|适合拆解操作步骤、SOP 流程或注册指南。|Ideal for breaking down operating steps, SOP processes, or onboarding paths.|信息图表排版：多步骤流程图。主题：[填入主题]。包含步骤编号（步骤1，步骤2...）和方向箭头的顺序排版。内容：[步骤1, 步骤2...]。视觉风格：扁平化设计，高对比度色彩。宽高比：4:3。|Infographic layout: Multi-step Flowchart. Subject: [Insert Subject]. Sequential layout with step numbers (Step 1, Step 2...) and directional arrows. Content: [Step 1, Step 2...]. Style: Flat design, high contrast colors. Aspect ratio: 4:3.",
+            "3|linear|甘特图里程碑 (Gantt Chart Milestones)|Gantt Chart Milestones|适合展示项目进度、时程规划，清晰呈现跨部门协作。|Best for project management timelines, showcasing overlapping phases and schedules.|信息图表排版：甘特图里程碑。主题：[填入主题]。显示重叠阶段和具体里程碑标记的时间条形图。内容：[阶段1, 里程碑1...]。视觉风格：专业项目管理美学。宽高比：16:9。|Infographic layout: Gantt Chart Milestones. Subject: [Insert Subject]. Time bar layout showing overlapping phases and specific milestone markers. Content: [Phase 1, Milestone 1...]. Style: Professional project aesthetic. Aspect ratio: 16:9.",
+            "4|linear|水平进度条 (Horizontal Progress Bar)|Horizontal Progress Bar|适合呈现阶段性的升级路径、会员福利分级。|Perfect for gamified skill leveling paths or linear target achievements.|信息图表排版：水平进度条。主题：[填入主题]。一条连续的分段进度条，展示不同进阶等级。内容：[等级1, 等级2...]。视觉风格：游戏化升级UI，极简主义。宽高比：16:9。|Infographic layout: Horizontal Progress Bar. Subject: [Insert Subject]. A single continuous bar divided into segmented progress levels. Content: [Level 1, Level 2...]. Style: Gamified leveling UI, minimalist. Aspect ratio: 16:9.",
+            "5|structural|器官构造剖面图 (Anatomical Cutaway)|Anatomical Cutaway|适合医疗、生物学的身体器官与细胞解析。|Used for medical illustrations and biological organ/cell breakdowns with pointers.|信息图表排版：器官构造剖面解剖图。主题：[填入主题]。详细的解剖插图，带有向外延伸到文本框的细指示线。内容：[结构1, 结构2...]。视觉风格：科学医学教科书插画风格。宽高比：1:1。|Infographic layout: Anatomical Cutaway. Subject: [Insert Subject]. Detailed anatomical illustration with thin pointer lines extending out to label text blocks. Content: [Structure 1, Structure 2...]. Style: Scientific medical textbook illustration style. Aspect ratio: 1:1.",
+            "6|structural|产品原型爆炸图 (Exploded View Prototype)|Exploded View Prototype|适合工业设计、3D 硬件产品的内部零件拆解。|Perfect for industrial design blueprints and hardware engineering teardowns.|信息图表排版：产品原型爆炸拆解图。主题：[填入主题]。3D风格爆炸图，通过虚线展示分离的零部件图层。内容：[零件1, 零件2...]。视觉风格：工业设计蓝图科技风。宽高比：4:3。|Infographic layout: Exploded View Prototype. Subject: [Insert Subject]. 3D style exploded view showing separated component layers with dashed lines. Content: [Part 1, Part 2...]. Style: Industrial design blueprint tech style. Aspect ratio: 4:3.",
+            "7|structural|科学概念分解图 (Scientific Conceptual Diagram)|Scientific Conceptual Diagram|适合物理、化学等抽象科学原理的视觉化说明。|Visualizes abstract physical laws or chemical interactions.|信息图表排版：科学概念分解图。主题：[填入主题]。展示输入、转化和产出过程的概念拆解图。内容：[输入, 转化, 产出]。视觉风格：教育教学海报风，清晰图标符号。宽高比：16:9。|Infographic layout: Scientific Conceptual Diagram. Subject: [Insert Subject]. Conceptual breakdown illustrating inputs, transformations, and outputs. Content: [Input, Transformation, Output]. Style: Educational classroom poster, clear symbols. Aspect ratio: 16:9.",
+            "8|structural|层级金字塔 (Hierarchical Pyramid)|Hierarchical Pyramid|适合呈现马斯洛需求理论、公司组织架构。|Visualizes corporate hierarchy rankings, classification systems, or behavioral science models.|信息图表排版：层级金字塔。主题：[填入主题]。从宽大底部堆叠到狭窄顶部的三角形结构。内容：[底层, 中层, 顶层]。视觉风格：概念矢量插画，清晰的分层色彩。宽高比：1:1。|Infographic layout: Hierarchical Pyramid. Subject: [Insert Subject]. Stacking triangle blocks from wide base to narrow peak. Content: [Base Level, Middle Level, Top Level]. Style: Conceptual vector illustration, distinct colored layers. Aspect ratio: 1:1.",
+            "9|relational|人物关系心智图 (Character Relationship Mindmap)|Character Relationship Mindmap|适合小说、影剧或历史复杂人物关系梳理。|Maps out interlocking networks of cinematic characters or historical ecosystems.|信息图表排版：人物关系心智图。主题：[填入主题]。以核心节点为中心，向外放射分支并带有关系说明线。内容：[角色1, 关系链...]。视觉风格：动态网络图，按阵营标记颜色。宽高比：16:9。|Infographic layout: Character Relationship Mindmap. Subject: [Insert Subject]. Central node with radiating branches and relational descriptive lines. Content: [Character 1, Relationship Chain...]. Style: Dynamic network graph, color-coded factions. Aspect ratio: 16:9.",
+            "10|relational|维恩图 (Venn Diagram)|Venn Diagram|适合呈现多个概念、集合之间的交集与共同点。|Illustrates intersections, common traits, or conceptual overlaps among different datasets.|信息图表排版：维恩图。主题：[填入主题]。互相重叠的圆形几何图形，带有共享交集区域。内容：[集合A, 集合B, 核心交集]。视觉风格：极简矢量排版，半透明重叠色彩。宽高比：1:1。|Infographic layout: Venn Diagram. Subject: [Insert Subject]. Overlapping circular geometry shapes with shared intersection zones. Content: [Set A, Set B, Core Intersection]. Style: Minimalist vector layout, semi-transparent overlapping colors. Aspect ratio: 1:1.",
+            "11|relational|技术架构图 (Technical Architecture)|Technical Architecture Diagram|适合软件工程、云端服务（AWS/GCP）的系统架构。|Visualizes complex cloud topologies, engineering infrastructures, and data flows.|信息图表排版：技术架构图。主题：[填入主题]。分层系统架构（前端、后端、数据库），带有API连接数据流。内容：[架构细节]。视觉风格：清晰科技图表，标准系统图标。宽高比：16:9。|Infographic layout: Technical Architecture Diagram. Subject: [Insert Subject]. Layered system architecture (Frontend, Backend, Database) with API connection flows. Content: [Architecture Details]. Style: Clean tech diagram, standard system icons. Aspect ratio: 16:9.",
+            "12|relational|鱼骨原因分析图 (Fishbone Diagram)|Fishbone Diagram|品管控制、QC 与问题根因分析的最佳选择。|The prime layout for cause-and-effect investigations and quality control matrix management.|信息图表排版：鱼骨因果分析图。主题：[填入主题]。中央主骨干结合斜向分支骨骼，对不同根本原因进行归类。内容：[要因A, 要因B...]。视觉风格：企业分析排版，结构严谨。宽高比：16:9。|Infographic layout: Fishbone Diagram / Ishikawa Diagram. Subject: [Insert Subject]. Central spine line with diagonal bones categorizing different root causes. Content: [Root Cause A, Root Cause B...]. Style: Corporate analysis layout, structured. Aspect ratio: 16:9.",
+            "13|data|大数据焦点式 (Big Number Focus)|Big Number Focus|社群平台上极度吸睛的排版，用巨大数字呈现业绩。|A high-conversion social media asset that uses massive scaling on single metric values.|信息图表排版：大数据焦点式。主题：[填入主题]。巨大醒目的粗体数字主导画面，下方配有简短说明文字。内容：[核心指标数据]。视觉风格：具冲击力的社群媒体图卡，高对比度。宽高比：1:1。|Infographic layout: Big Number Focus. Subject: [Insert Subject]. Giant, prominent bold numbers dominate the screen with small descriptive text below. Content: [Core Metric Data]. Style: Impactful social media graphic, high contrast. Aspect ratio: 1:1.",
+            "14|data|仪表板排版 (Dashboard Layout)|Dashboard Layout|模拟云端数据后台，将多个图表整合在一个版面。|Simulates full cloud analytical web application screens complete with cross-functional visualization units.|信息图表排版：仪表板UI排版。主题：[填入主题]。模拟软件UI数据屏幕的多组件排版。内容：[组件1, 组件2...]。视觉风格：现代深色模式UI设计，霓虹色彩点缀。宽高比：16:9。|Infographic layout: Dashboard Layout. Subject: [Insert Subject]. Multi-widget layout simulating a software UI data screen. Content: [Widget 1, Widget 2...]. Style: Modern dark mode UI design, neon accents. Aspect ratio: 16:9.",
+            "15|data|分类矩阵图 (Matrix Classification)|Matrix Classification (2x2 Grid)|经典 2x2 矩阵图。适合用于 SWOT 分析或四象限。|The fundamental 2x2 business management dashboard grid for strategic sorting and alignment models.|信息图表排版：分类矩阵图（2x2网格）。主题：[填入主题]。由X轴和Y轴分割的清晰4象限方格。内容：[象限1, 象限2...]。视觉风格：高管汇报风格，清晰象限标签。宽高比：1:1。|Infographic layout: Matrix Classification (2x2 Grid). Subject: [Insert Subject]. A clear 4-quadrant square grid split by X and Y axes. Content: [Quadrant 1, Quadrant 2...]. Style: Executive presentation style, clear quadrant labels. Aspect ratio: 1:1.",
+            "16|data|长条与圆饼组合 (Bar & Pie Combo)|Bar & Pie Chart Combination|一侧展示长条对比，一侧展示圆饼占比，视觉最平衡。|Classic financial reporting layout combining frequency variables and volume market share.|信息图表排版：长条图与圆饼图组合。主题：[填入主题]。一侧为长条图、另一侧为圆饼图的平衡左右分割排版。内容：[长条图与圆饼图数据]。视觉风格：简洁财务报告风格，扁平矢量图。宽高比：16:9。|Infographic layout: Bar Chart and Pie Chart Combination. Subject: [Insert Subject]. Balanced split layout with a bar chart on one side and a pie chart on the other. Content: [Bar & Pie Chart Data]. Style: Clean financial report style, flat vectors. Aspect ratio: 16:9.",
+            "17|marketing|懒人包 / 知识速查表 (Cheat Sheet)|Cheat Sheet Fact Sheet|高度密集的干货精华整理，社群转发率最高。|A structured, micro-layout packed with deep context vectors optimized for massive social sharing.|信息图表排版：知识速查表/懒人包。主题：[填入主题]。高度密集且条理分明的多栏排版，带有迷你小节、图标与总结。内容：[知识精华]。视觉风格：教育总结海报，高可读性。宽高比：4:5。|Infographic layout: Cheat Sheet Fact Sheet. Subject: [Insert Subject]. Highly dense, well-organized columns with mini sections, icons, and summaries. Content: [Key Knowledge Points]. Style: Educational summary poster, highly readable. Aspect ratio: 4:5.",
+            "18|marketing|漏斗转化模型 (Funnel Conversion)|Funnel Conversion Model|适合营销漏斗、AARRR 增长模型分析，展示流失率。|Maps conversion engineering paths, digital marketing ad-spend metrics, or user acquisition attrition.|信息图表排版：漏斗转化模型。主题：[填入主题]。向下收窄的倒金字塔结构，展示层层筛选转化过程。内容：[漏斗层级]。视觉风格：营销演示文稿美学，渐变色块。宽高比：4:3。|Infographic layout: Funnel Conversion Model. Subject: [Insert Subject]. Inverted pyramid structure tapering downwards to show filtering process. Content: [Funnel Stages]. Style: Marketing slide aesthetic, gradient color sections. Aspect ratio: 4:3.",
+            "19|marketing|优缺点对比表 (Pros & Cons)|Pros and Cons Comparison|左右强烈对比版面。适合工具评测或方案对比。|High contrast comparative alignment screen highlighting direct product features or technological tradeoffs.|信息图表排版：优缺点对比表。主题：[填入主题]。左右垂直分割的并排对比排版。内容：[左侧优势, 右侧劣势]。视觉风格：清晰对比VS排版，对比鲜明色彩。宽高比：1:1。|Infographic layout: Pros and Cons Comparison. Subject: [Insert Subject]. Side-by-side vertical split screen comparison layout. Content: [Left Pros, Right Cons]. Style: Clean VS layout, contrasting colors. Aspect ratio: 1:1.",
+            "20|marketing|价格订阅方案表 (Pricing Tier Table)|Pricing Tier Table|三个垂直长条卡片并排，并凸显推荐的热门方案。|Standard pricing card tier matrix utilizing visual dominance cues to highlight targeted up-sell offers.|信息图表排版：价格订阅方案表。主题：[填入主题]。三个并排的垂直列，对比标准产品服务套餐。内容：[方案1, 方案2, 方案3]。视觉风格：现代网页UI设计，清晰价格网格与行动按钮。宽高比：16:9。|Infographic layout: Pricing Tier Table. Subject: [Insert Subject]. Three parallel vertical columns comparing standard product service packages. Content: [Plan 1, Plan 2, Plan 3]. Style: Modern web UI design, clean pricing grids, clear CTA buttons. Aspect ratio: 16:9.",
+            "21|spatial|区域地图标注 (Regional Map Annotation)|Regional Map Annotation|将地理信息向量化，并在地图上拉出气泡框标记。|Integrates geographic maps with metadata pin overlays for global supply-chains or tourism itineraries.|信息图表排版：区域地图标注。主题：[填入主题]。矢量风格地理地图排版，带有地点定位标记与说明气泡。内容：[地图标签点]。视觉风格：极简旅游地图设计，柔和马卡龙色。宽高比：4:3。|Infographic layout: Regional Map Annotation. Subject: [Insert Subject]. Stylized vector geographic map layout with location pin indicators and description bubbles. Content: [Map Location Pins]. Style: Minimalist travel map design, pastel colors. Aspect ratio: 4:3.",
+            "22|spatial|办公室空间布局 (Office Spatial Layout)|Office Spatial Layout Floorplan|鸟瞰视角的建筑平面图，适用于展场与装修动线。|Architectural top-down blueprint schematics tracking workspace layouts, venue operations, or booth flows.|信息图表排版：办公室空间布局平面图。主题：[填入主题]。建筑内部的俯视2D/3D平面效果图。内容：[区域1, 区域2...]。视觉风格：建筑线稿图纸风格。宽高比：16:9。|Infographic layout: Office Spatial Layout Floorplan. Subject: [Insert Subject]. Top-down architectural 2D/3D blueprint layout of a building interior. Content: [Zone 1, Zone 2...]. Style: Architectural line drawing style. Aspect ratio: 16:9.",
+            "23|creative|手绘插画资讯图 (Hand-drawn Illustrated)|Hand-drawn Illustrated Infographic|富有手作温度与艺术感，适合分享趣味冷知识。|Ditches corporate structure for stylized artistic doodles, delivering highly casual lifestyle content.|信息图表排版：手绘插画资讯图。主题：[填入主题]。带有手绘涂鸦和自然线条的趣味艺术排版。内容：[趣味知识集]。视觉风格：可爱手绘插图，温馨配色。宽高比：4:5。|Infographic layout: Hand-drawn Illustrated Infographic. Subject: [Insert Subject]. Whimsical, artistic layout featuring custom doodles and organic flow lines. Content: [Fun Trivia Collection]. Style: Cute hand-drawn illustration, cozy color palette. Aspect ratio: 4:5.",
+            "24|creative|商业报纸专题版面 (Editorial Newspaper Layout)|Editorial Newspaper Layout|模仿知名财经杂志的多栏报纸结构，呈现权威感。|Replicates elite editorial layout paradigms, projecting absolute authority via multi-column dense prints.|信息图表排版：商业报纸排版。主题：[填入主题]。包含头条标题与嵌入式数据图表的多栏密集排版。内容：[社论主标, 数据窗口]。视觉风格：高端杂志风格，哈佛商业评论美学。宽高比：4:5。|Infographic layout: Editorial Newspaper Layout. Subject: [Insert Subject]. Dense multi-column journalism grid arrangement with headline text and embedded data graphics. Content: [Main Headline, Data Window]. Style: Premium magazine style, Harvard Business Review aesthetic. Aspect ratio: 4:5."
+        ];
+
+        const infographicData = rawPayload.map(row => {
+            const parts = row.split('|');
+            return {
+                id: parseInt(parts[0]),
+                category: parts[1],
+                titleZh: parts[2],
+                titleEn: parts[3],
+                descZh: parts[4],
+                descEn: parts[5],
+                promptZh: parts[6],
+                promptEn: parts[7]
+            };
+        });
+
+        // Open WhatsApp with preset text
+        function openContact(source = 'header') {
+            const text = uiText[currentLang].waMsg;
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // Toast Notifications
+        function showToast(message, isSuccess = true) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `toast-animate-in glass-panel px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border pointer-events-auto ${
+                isSuccess 
+                ? 'border-emerald-500/40 bg-slate-900/90 text-emerald-300' 
+                : 'border-rose-500/40 bg-slate-900/90 text-rose-300'
+            }`;
+
+            const iconName = isSuccess ? 'check-circle-2' : 'alert-circle';
+            
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 shrink-0"></i>
+                <span class="text-xs font-medium tracking-wide">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('toast-animate-in');
+                toast.classList.add('toast-animate-out');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 250);
+            }, 2500);
+        }
+
+        // Search Handling
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            updateUI();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = "";
+            searchQuery = "";
+            document.getElementById('clear-search').classList.add('hidden');
+            updateUI();
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateUI();
+        }
+
+        // Main UI Renderer
+        function updateUI() {
+            const lang = currentLang;
+
+            // Header & Static Labels
+            document.getElementById('ui-title-main').innerText = uiText[lang].mainTitle;
+            document.getElementById('ui-title-sub').innerText = uiText[lang].subTitle;
+            document.getElementById('ui-mentor-tag').innerHTML = `<img src="chunwah.jpg" alt="Gan Chun Wah" class="w-4 h-4 rounded-full object-cover border border-amber-400/50" loading="lazy" decodes="async"> <span>${uiText[lang].mentorTag}</span>`;
+            document.getElementById('ui-lang-btn').innerText = uiText[lang].langBtn;
+            document.getElementById('ui-filter-title').innerHTML = `<i data-lucide="filter" class="w-4 h-4 text-amber-400"></i> ${uiText[lang].filterTitle}`;
+            document.getElementById('search-input').placeholder = uiText[lang].searchPlaceholder;
+            document.getElementById('ui-empty-title').innerText = uiText[lang].emptyTitle;
+            document.getElementById('ui-empty-desc').innerText = uiText[lang].emptyDesc;
+
+            // Render Mentor Ad Banner Text
+            document.getElementById('ad-mentor-title').innerText = uiText[lang].adTitle;
+            document.getElementById('ad-mentor-subtitle').innerText = uiText[lang].adSubtitle;
+            document.getElementById('ad-format-label').innerHTML = `<i data-lucide="users" class="w-3.5 h-3.5 text-amber-400"></i> ${uiText[lang].adFormatHeader}`;
+            document.getElementById('ad-fmt-1').innerText = uiText[lang].fmt1;
+            document.getElementById('ad-fmt-2').innerText = uiText[lang].fmt2;
+            document.getElementById('ad-fmt-3').innerText = uiText[lang].fmt3;
+            document.getElementById('ad-courses-header').innerHTML = `<i data-lucide="book-open-check" class="w-4 h-4 text-amber-400"></i> ${uiText[lang].adCoursesHeader}`;
+            document.getElementById('ad-cta-btn').innerText = uiText[lang].adCtaBtn;
+
+            // Populate Course Grid in Ad Banner
+            const coursesContainer = document.getElementById('ad-courses-grid');
+            coursesContainer.innerHTML = '';
+            uiText[lang].courses.forEach(c => {
+                const item = document.createElement('div');
+                item.className = "p-2.5 rounded-xl bg-slate-900/60 border border-white/5 flex flex-col justify-center hover:border-amber-400/30 transition-all";
+                item.innerHTML = `
+                    <span class="text-xs font-bold text-amber-300 font-mono leading-snug">${c.title}</span>
+                    <span class="text-[11px] text-slate-400 leading-tight mt-0.5">${c.desc}</span>
+                `;
+                coursesContainer.appendChild(item);
+            });
+
+            // Category Counts
+            const categoryCounts = {};
+            categories.forEach(cat => {
+                if (cat === 'all') {
+                    categoryCounts[cat] = infographicData.length;
+                } else {
+                    categoryCounts[cat] = infographicData.filter(i => i.category === cat).length;
+                }
+            });
+
+            // Sidebar Filter Buttons
+            const filterContainer = document.getElementById('filter-buttons');
+            filterContainer.innerHTML = '';
+            
+            categories.forEach((cat, index) => {
+                const btn = document.createElement('button');
+                const isSelected = currentCategory === cat;
+                const catData = uiText[lang].cats[index];
+                
+                btn.className = `btn-bounce w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center justify-between group ${
+                    isSelected 
+                    ? 'bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-500/20' 
+                    : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <i data-lucide="${catData.icon}" class="w-4 h-4 shrink-0 ${isSelected ? 'text-slate-950' : 'text-amber-400/80 group-hover:text-amber-400'}"></i>
+                        <span class="truncate">${catData.name}</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                        isSelected 
+                        ? 'bg-slate-950/20 text-slate-950 font-bold' 
+                        : 'bg-slate-800 text-slate-400 group-hover:text-slate-200'
+                    }">${categoryCounts[cat]}</span>
+                `;
+
+                btn.onclick = () => {
+                    currentCategory = cat;
+                    updateUI();
+                };
+                filterContainer.appendChild(btn);
+            });
+
+            // Filter logic (Category + Search Query)
+            let filteredData = currentCategory === 'all' 
+                ? infographicData 
+                : infographicData.filter(item => item.category === currentCategory);
+
+            if (searchQuery !== "") {
+                filteredData = filteredData.filter(item => {
+                    const matchTitleZh = item.titleZh.toLowerCase().includes(searchQuery);
+                    const matchTitleEn = item.titleEn.toLowerCase().includes(searchQuery);
+                    const matchDescZh = item.descZh.toLowerCase().includes(searchQuery);
+                    const matchDescEn = item.descEn.toLowerCase().includes(searchQuery);
+                    const matchPromptZh = item.promptZh.toLowerCase().includes(searchQuery);
+                    const matchPromptEn = item.promptEn.toLowerCase().includes(searchQuery);
+                    return matchTitleZh || matchTitleEn || matchDescZh || matchDescEn || matchPromptZh || matchPromptEn;
+                });
+
+                document.getElementById('search-banner').classList.remove('hidden');
+                document.getElementById('search-banner').classList.add('flex');
+                document.getElementById('search-banner-text').innerText = `${uiText[lang].showingResult} ${filteredData.length} ${uiText[lang].itemsUnit}`;
+            } else {
+                document.getElementById('search-banner').classList.add('hidden');
+                document.getElementById('search-banner').classList.remove('flex');
+            }
+
+            // Update Counter Badge
+            document.getElementById('active-count').innerText = `${filteredData.length} items`;
+
+            // Render Cards Grid
+            const cardsContainer = document.getElementById('cards-container');
+            const emptyState = document.getElementById('empty-state');
+            cardsContainer.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+
+                filteredData.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = "glass-card p-5 rounded-2xl flex flex-col justify-between card-enter group relative overflow-hidden";
+                    card.style.animationDelay = `${Math.min(index * 0.05, 0.4)}s`;
+
+                    const title = lang === 'zh' ? item.titleZh : item.titleEn;
+                    const desc = lang === 'zh' ? item.descZh : item.descEn;
+                    const prompt = lang === 'zh' ? item.promptZh : item.promptEn;
+
+                    card.innerHTML = `
+                        <div>
+                            <!-- Card Header & Badge -->
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-100 group-hover:text-amber-300 transition-colors leading-snug">
+                                    ${title}
+                                </h3>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20 shrink-0">
+                                    #${item.id.toString().padStart(2, '0')}
+                                </span>
+                            </div>
+
+                            <!-- Description -->
+                            <p class="text-slate-400 text-xs mb-4 leading-relaxed h-10 overflow-y-auto pr-1">
+                                ${desc}
+                            </p>
+
+                            <!-- Prompt Box -->
+                            <div class="relative bg-slate-950/80 border border-white/10 p-3.5 rounded-xl mb-4 group/code">
+                                <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-white/5">
+                                    <span class="text-[10px] font-mono font-bold text-amber-400/90 tracking-wider flex items-center gap-1">
+                                        <i data-lucide="terminal" class="w-3 h-3"></i> AI PROMPT FRAMEWORK
+                                    </span>
+                                    <span class="text-[10px] text-slate-500 font-mono">${lang === 'zh' ? '纯中文提示词' : 'PURE ENGLISH PROMPT'}</span>
+                                </div>
+                                <pre class="text-[11px] text-slate-300 whitespace-pre-wrap font-mono leading-relaxed max-h-28 overflow-y-auto selection:bg-amber-400 selection:text-slate-900" id="prompt-${item.id}">${prompt}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button 
+                            onclick="copyPrompt('prompt-${item.id}', this)" 
+                            class="btn-bounce btn-pulse w-full bg-slate-800 hover:bg-gradient-to-r hover:from-amber-400 hover:to-amber-500 text-slate-200 hover:text-slate-950 font-semibold py-2.5 px-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-xs shadow-md border border-white/10 hover:border-amber-400"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> 
+                            <span>${uiText[lang].copyBtn}</span>
+                        </button>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+            }
+
+            lucide.createIcons();
+        }
+
+        // Copy to Clipboard with ExecCommand Fallback
+        function copyPrompt(elementId, button) {
+            const text = document.getElementById(elementId).innerText;
+            const lang = currentLang;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => handleCopySuccess(button, lang))
+                    .catch(() => fallbackCopyText(text, button, lang));
+            } else {
+                fallbackCopyText(text, button, lang);
+            }
+        }
+
+        function fallbackCopyText(text, button, lang) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-999999px";
+                textArea.style.top = "-999999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                if (successful) {
+                    handleCopySuccess(button, lang);
+                } else {
+                    showToast(uiText[lang].failCopy, false);
+                }
+            } catch (err) {
+                showToast(uiText[lang].failCopy, false);
+            }
+        }
+
+        function handleCopySuccess(button, lang) {
+            showToast(uiText[lang].copied, true);
+
+            const originalHtml = button.innerHTML;
+            button.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-slate-950"></i> <span>${uiText[lang].copied}</span>`;
+            button.classList.add('bg-emerald-400', 'text-slate-950', 'border-emerald-300');
+            button.classList.remove('bg-slate-800', 'text-slate-200');
+
+            lucide.createIcons();
+
+            setTimeout(() => {
+                button.innerHTML = originalHtml;
+                button.classList.remove('bg-emerald-400', 'text-slate-950', 'border-emerald-300');
+                button.classList.add('bg-slate-800', 'text-slate-200');
+                lucide.createIcons();
+            }, 1800);
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+        });
+    </script>
+</body>
+</html>
